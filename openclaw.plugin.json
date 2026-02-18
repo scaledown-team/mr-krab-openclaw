@@ -1,0 +1,49 @@
+{
+  "id": "scaledown-compress",
+  "name": "ScaleDown Context Compression",
+  "description": "Dynamically compresses session history and tool definitions per query using ScaleDown's query-aware compression API. Reduces token usage by 40-70% while preserving semantic integrity.",
+  "kind": "extension",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "ScaleDown API key. Falls back to SCALEDOWN_API_KEY env var if not set."
+      },
+      "rate": {
+        "oneOf": [
+          { "type": "string", "enum": ["auto"] },
+          { "type": "number", "minimum": 0, "maximum": 1 }
+        ],
+        "default": "auto",
+        "description": "Compression aggressiveness. 'auto' (recommended) or a float 0-1 retention rate."
+      },
+      "targetModel": {
+        "type": "string",
+        "default": "gpt-4o",
+        "description": "Target LLM for tokenizer-aware compression. Matches your OpenClaw agent model."
+      },
+      "enableSessionCompression": {
+        "type": "boolean",
+        "default": true,
+        "description": "Compress conversation history per query."
+      },
+      "enableToolCompression": {
+        "type": "boolean",
+        "default": true,
+        "description": "Compress tool/skill definitions per query."
+      },
+      "minTokenThreshold": {
+        "type": "number",
+        "default": 500,
+        "description": "Minimum estimated token count before compression kicks in. Below this, raw text is sent as-is."
+      },
+      "timeout": {
+        "type": "number",
+        "default": 15000,
+        "description": "API request timeout in milliseconds."
+      }
+    },
+    "additionalProperties": false
+  }
+}

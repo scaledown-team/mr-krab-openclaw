@@ -1,0 +1,43 @@
+{
+  "name": "@scaledown/openclaw-extension",
+  "version": "0.1.0",
+  "description": "ScaleDown context compression extension for OpenClaw — dynamically compresses session history and tool definitions per query",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "openclaw": {
+    "extension": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --loader tsx --test tests/*.test.ts",
+    "demo": "npx tsx demo.ts"
+  },
+  "keywords": [
+    "openclaw",
+    "scaledown",
+    "compression",
+    "llm",
+    "context-engineering",
+    "token-optimization"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "openclaw": ">=2026.1.26"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
